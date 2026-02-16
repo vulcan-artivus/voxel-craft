@@ -11,6 +11,7 @@ export const BlockType = {
   WOOD: 5,
   LEAVES: 6,
   WATER: 7,
+  GRAVEL: 8,
 } as const;
 
 export type BlockTypeValue = (typeof BlockType)[keyof typeof BlockType];
@@ -236,6 +237,26 @@ export default class VoxelWorld {
           if (treeRng() < 0.012) {
             if (x > 2 && x < this.sizeX - 3 && z > 2 && z < this.sizeZ - 3) {
               treePositions.push([x, height + 1, z]);
+            }
+          }
+        }
+      }
+    }
+
+    // Second pass: replace some stone with gravel at lower elevations
+    const noise3 = new PerlinNoise2D(seed + 2468);
+    for (let x = 0; x < this.sizeX; x++) {
+      for (let z = 0; z < this.sizeZ; z++) {
+        const nx = x / this.sizeX;
+        const nz = z / this.sizeZ;
+        const gravelNoise = noise3.fbm(nx * 6, nz * 6, 3, 2.0, 0.5);
+        
+        for (let y = 1; y < 14; y++) {
+          const block = this.blocks[this.index(x, y, z)];
+          if (block === BlockType.STONE) {
+            // Replace roughly 15-20% of stone at these depths with gravel
+            if (gravelNoise > 0.6) {
+              this.blocks[this.index(x, y, z)] = BlockType.GRAVEL;
             }
           }
         }

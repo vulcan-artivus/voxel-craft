@@ -13,7 +13,8 @@ export const TextureTile = {
   WOOD_SIDE: 5,
   WOOD_TOP: 6,
   LEAVES: 7,
-  WATER: 8,
+  GRAVEL: 8,
+  WATER: 9,
 } as const;
 
 type RGB = [number, number, number];
@@ -203,6 +204,7 @@ export function createBlockAtlasTexture(): THREE.CanvasTexture {
   drawNoisyTileWithAccent(ctx, TextureTile.DIRT, [126, 92, 60], 24, 13, [97, 68, 46], 0.88);
   drawNoisyTileWithAccent(ctx, TextureTile.STONE, [122, 125, 131], 30, 17, [94, 98, 103], 0.87);
   drawNoisyTileWithAccent(ctx, TextureTile.SAND, [214, 203, 152], 16, 23, [198, 187, 137], 0.89);
+  drawNoisyTileWithAccent(ctx, TextureTile.GRAVEL, [140, 137, 132], 22, 29, [118, 115, 110], 0.88);
 
   drawGrassSideTile(ctx);
   drawWoodSideTile(ctx);
@@ -248,6 +250,9 @@ export function textureTileForFace(blockType: number, axis: number, sign: number
     // WATER
     case 7:
       return TextureTile.WATER;
+    // GRAVEL
+    case 8:
+      return TextureTile.GRAVEL;
     default:
       return TextureTile.STONE;
   }
