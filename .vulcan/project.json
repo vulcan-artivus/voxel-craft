@@ -1,0 +1,32 @@
+{
+  "appliance": {
+    "port": 3001
+  },
+  "archived_at": null,
+  "created_at": "2026-02-16T05:48:00Z",
+  "deploy": {
+    "auto_start": false,
+    "blue_green": false,
+    "drain_timeout_ms": 0,
+    "mode": "host"
+  },
+  "description": "A Minecraft-style voxel world built with Three.js",
+  "display_name": "voxel-craft",
+  "id": "proj_bZE2X66CGD",
+  "initialized": true,
+  "last_chat_at": null,
+  "name": "voxel-craft",
+  "schedules": [],
+  "status": "active",
+  "tags": [],
+  "theme": {},
+  "type": "code",
+  "updated_at": "2026-02-23T08:00:34.722250Z",
+  "workspace": {
+    "framework": "next",
+    "port": 3001,
+    "root": ".",
+    "runtime": "bun",
+    "type": "nextjs"
+  }
+}

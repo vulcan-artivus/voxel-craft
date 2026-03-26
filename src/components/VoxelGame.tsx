@@ -11,10 +11,10 @@ const BLOCK_TYPES = [
   { id: 2, name: "Dirt", color: "#8B6914" },
   { id: 3, name: "Stone", color: "#808080" },
   { id: 4, name: "Sand", color: "#F4E4A0" },
-  { id: 8, name: "Gravel", color: "#8C8984" },
   { id: 5, name: "Wood", color: "#8B5A2B" },
   { id: 6, name: "Leaves", color: "#2E7D32" },
   { id: 7, name: "Water", color: "#2196F3" },
+  { id: 8, name: "Gravel", color: "#8C8984" },
 ];
 
 const PLAYER_EYE_HEIGHT = 1.7;
@@ -215,7 +215,7 @@ export default function VoxelGame() {
     };
 
     controller.onBlockPlace = (x, y, z, type) => {
-      const normalizedType = Math.max(BlockType.GRASS, Math.min(BlockType.WATER, Math.floor(type))) as BlockTypeValue;
+      const normalizedType = Math.max(BlockType.GRASS, Math.min(BlockType.GRAVEL, Math.floor(type))) as BlockTypeValue;
       if (world.addBlock(x, y, z, normalizedType)) {
         regenerateMesh();
       }
